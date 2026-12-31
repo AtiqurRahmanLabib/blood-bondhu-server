@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { logger } from "../../config/logger.js";
-import { AppError, BadRequestError } from "../../shared/errors/AppError.js";
+import { AppError, BadRequestError, ForbiddenError, NotFoundError } from "../../shared/errors/AppError.js";
 import { parseObjectId } from "../../shared/utils/objectId.js";
 import {
   buildPagination,
@@ -179,4 +179,36 @@ export function assertValidTransactionId(value: unknown): string {
     throw new BadRequestError("Missing transaction ID");
   }
   return value.trim();
+}
+
+/**
+ * Returns server-verified status for a funding transaction.
+ * Only the transaction owner or an admin can inspect a transaction status.
+ */
+export async function getFundingStatusByTransactionId(
+  transactionId: string,
+  user: AuthenticatedUser
+) {
+  const safeId = assertValidTransactionId(transactionId);
+  const record = await findFundingByTransactionId(safeId);
+  if (!record) {
+    throw new NotFoundError("Funding transaction not found");
+  }
+
+  const isOwner = record.userId.toHexString() === user.id;
+  if (!isOwner && user.role !== "admin") {
+    throw new ForbiddenError(
+      "You are not authorized to view this transaction"
+    );
+  }
+
+  return {
+    transactionId: record.transactionId,
+    amount: record.amount,
+    currency: record.currency,
+    provider: record.provider,
+    paymentStatus: record.paymentStatus,
+    fundingDate: record.fundingDate.toISOString(),
+    verifiedAt: record.verifiedAt ? record.verifiedAt.toISOString() : null,
+  };
 }

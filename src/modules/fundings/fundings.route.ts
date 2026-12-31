@@ -2,6 +2,7 @@ import { Router } from "express";
 import { requireAuth } from "../../middlewares/auth.middleware.js";
 import { validateRequest } from "../../middlewares/validate.middleware.js";
 import {
+  getFundingStatusController,
   initiateCheckoutController,
   listFundingsController,
   sslCommerzCancelController,
@@ -28,6 +29,12 @@ fundingsRouter.post(
   requireAuth,
   validateRequest({ body: initiateFundingCheckoutSchema }),
   initiateCheckoutController
+);
+
+fundingsRouter.get(
+  "/status/:transactionId",
+  requireAuth,
+  getFundingStatusController
 );
 
 // SSLCommerz server callbacks & IPN (never trust frontend params alone)
