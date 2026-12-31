@@ -8,6 +8,9 @@ Express.js 5 + TypeScript modular backend API for the Blood-Bondhu blood donatio
 - TypeScript
 - MongoDB official Node.js driver
 - Better Auth (official MongoDB adapter)
+- Multer (in-memory avatar upload proxy to ImageBB)
+- SSLCommerz payment gateway integration (server-side validation)
+- Gemini AI API proxy (`gemini-3.5-flash-lite`)
 - Zod, Pino (`pino`, `pino-http`), Helmet & CORS
 
 ## Environment Variables
@@ -18,6 +21,12 @@ Copy `.env.example` to `.env` and fill in:
 - `BETTER_AUTH_URL` — Backend auth base URL (e.g. `http://localhost:5000`)
 - `FRONTEND_URL` — Frontend origin allowed in CORS & Better Auth `trustedOrigins` (e.g. `http://localhost:3000`)
 - `CORS_ORIGINS` — Optional comma-separated additional allowed origins
+- `IMAGEBB_API_KEY` — ImageBB API key for server-proxied avatar uploads (`POST /api/v1/uploads/avatar`)
+- `SSLCOMMERZ_STORE_ID` — SSLCommerz store ID (sandbox or live)
+- `SSLCOMMERZ_STORE_PASS` — SSLCommerz store password
+- `SSLCOMMERZ_IS_LIVE` — `"false"` for sandbox, `"true"` for live
+- `AI_API_KEY` — Gemini API key for chatbot proxy (`POST /api/v1/chatbot`)
+- `AI_MODEL` — Gemini model name (default: `gemini-3.5-flash-lite`)
 
 Generate a local 32+ byte secret with:
 ```bash
@@ -45,4 +54,6 @@ Never commit `.env` or real credentials.
 - **Donation Requests:** `GET /public`, `GET /mine`, `POST /`, `GET /`, `GET /:id`, `POST /:id/donate`, `PATCH /:id`, `DELETE /:id`, `PATCH /:id/status`
 - **Donors & Geocode:** `GET /api/v1/donors/search`, `GET /api/v1/donors/locations`
 - **Statistics:** `GET /api/v1/stats/overview` (admin & volunteer)
-- **Funding (Foundation):** `GET /api/v1/fundings`, `POST /api/v1/fundings/checkout` (`501` until provider configured)
+- **Funding (SSLCommerz):** `GET /api/v1/fundings`, `POST /api/v1/fundings/checkout`, `POST /api/v1/fundings/sslcommerz/{success,fail,cancel,ipn}`
+- **Avatar Upload (ImageBB Proxy):** `POST /api/v1/uploads/avatar`
+- **AI Chatbot:** `POST /api/v1/chatbot` (rate-limited, includes medical-advice disclaimer)
