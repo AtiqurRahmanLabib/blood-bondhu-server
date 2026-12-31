@@ -1,0 +1,35 @@
+{
+  "name": "blood-bondhu-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc && node -e \"const fs=require('node:fs');fs.mkdirSync('dist/shared/data',{recursive:true});for(const f of ['districts.json','upazilas.json'])fs.copyFileSync('src/shared/data/'+f,'dist/shared/data/'+f)\"",
+    "start": "node dist/server.js",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "bootstrap:admin": "node dist/scripts/bootstrap-admin.js"
+  },
+  "dependencies": {
+    "better-auth": "^1.7.32",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "mongodb": "^6.15.0",
+    "pino": "^9.6.0",
+    "pino-http": "^10.4.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.13.10",
+    "eslint": "^9.22.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1"
+  }
+}
