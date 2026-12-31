@@ -4,6 +4,10 @@ import { validateRequest } from "../../middlewares/validate.middleware.js";
 import {
   initiateCheckoutController,
   listFundingsController,
+  sslCommerzCancelController,
+  sslCommerzFailController,
+  sslCommerzIpnController,
+  sslCommerzSuccessController,
 } from "./fundings.controller.js";
 import {
   initiateFundingCheckoutSchema,
@@ -25,3 +29,9 @@ fundingsRouter.post(
   validateRequest({ body: initiateFundingCheckoutSchema }),
   initiateCheckoutController
 );
+
+// SSLCommerz server callbacks & IPN (never trust frontend params alone)
+fundingsRouter.post("/sslcommerz/success", sslCommerzSuccessController);
+fundingsRouter.post("/sslcommerz/fail", sslCommerzFailController);
+fundingsRouter.post("/sslcommerz/cancel", sslCommerzCancelController);
+fundingsRouter.post("/sslcommerz/ipn", sslCommerzIpnController);

@@ -1,11 +1,87 @@
 import { getDatabase } from "../../config/db.js";
 import type { PaginationParams } from "../../shared/utils/pagination.js";
-import type { FundingDTO, FundingDocument } from "./fundings.types.js";
+import type {
+  FundingDTO,
+  FundingDocument,
+  PaymentStatus,
+} from "./fundings.types.js";
 
 const COLLECTION = "fundings";
 
 function getCollection() {
   return getDatabase().collection<FundingDocument>(COLLECTION);
+}
+
+export async function insertInitiatedFunding(
+  data: Omit<FundingDocument, "_id">
+): Promise<FundingDocument> {
+  const result = await getCollection().insertOne(data as FundingDocument);
+  return { ...data, _id: result.insertedId };
+}
+
+export async function markFundingPendingWithSession(
+  transactionId: string,
+  gatewaySessionId: string
+): Promise<void> {
+  await getCollection().updateOne(
+    { transactionId, paymentStatus: "initiated" },
+    {
+      $set: {
+        gatewaySessionId,
+        paymentStatus: "pending",
+        updatedAt: new Date(),
+      },
+    }
+  );
+}
+
+export async function findFundingByTransactionId(
+  transactionId: string
+): Promise<FundingDocument | null> {
+  return getCollection().findOne({ transactionId });
+}
+
+/**
+ * Atomically marks a funding record as succeeded exactly once.
+ * Prevents duplicate IPN/callback processing.
+ */
+export async function atomicMarkFundingSucceeded(
+  transactionId: string
+): Promise<FundingDocument | null> {
+  const now = new Date();
+  return getCollection().findOneAndUpdate(
+    {
+      transactionId,
+      paymentStatus: { $in: ["initiated", "pending"] },
+    },
+    {
+      $set: {
+        paymentStatus: "succeeded",
+        verifiedAt: now,
+        fundingDate: now,
+        updatedAt: now,
+      },
+    },
+    { returnDocument: "after" }
+  );
+}
+
+export async function markFundingTerminalFailure(
+  transactionId: string,
+  status: Extract<PaymentStatus, "failed" | "canceled">
+): Promise<void> {
+  await getCollection().updateOne(
+    {
+      transactionId,
+      paymentStatus: { $in: ["initiated", "pending"] },
+    },
+    {
+      $set: {
+        paymentStatus: status,
+        updatedAt: new Date(),
+      },
+    }
+  );
 }
 
 /**

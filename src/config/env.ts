@@ -25,6 +25,12 @@ const envSchema = z
     BETTER_AUTH_SECRET: z.string().min(32).optional(),
     BETTER_AUTH_URL: z.string().url().optional(),
     IMAGEBB_API_KEY: z.string().min(1).optional(),
+    SSLCOMMERZ_STORE_ID: z.string().min(1).optional(),
+    SSLCOMMERZ_STORE_PASS: z.string().min(1).optional(),
+    SSLCOMMERZ_IS_LIVE: z
+      .enum(["true", "false"])
+      .default("false")
+      .transform((value) => value === "true"),
   })
   .superRefine((data, ctx) => {
     if (data.NODE_ENV === "production") {
