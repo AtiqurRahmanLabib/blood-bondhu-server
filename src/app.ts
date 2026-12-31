@@ -16,6 +16,11 @@ import { apiV1Router } from "./shared/routes/index.js";
 export function createApp() {
   const app = express();
 
+  // Trust reverse proxy headers (Render/Railway) so HTTPS Secure cookies work in production.
+  if (process.env.NODE_ENV === "production") {
+    app.set("trust proxy", 1);
+  }
+
   app.use(requestIdMiddleware);
   app.use(
     pinoHttp({
