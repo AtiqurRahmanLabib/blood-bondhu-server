@@ -16,10 +16,14 @@ const envSchema = z
       .transform((value) =>
         value
           .split(",")
-          .map((origin) => origin.trim())
+          .map((origin) => origin.trim().replace(/\/+$/, ""))
           .filter(Boolean)
       ),
-    FRONTEND_URL: z.string().url().default("http://localhost:3000"),
+    FRONTEND_URL: z
+      .string()
+      .url()
+      .default("http://localhost:3000")
+      .transform((value) => value.replace(/\/+$/, "")),
     MONGODB_URI: z.string().min(1).optional(),
     MONGODB_DB_NAME: z.string().min(1).default("blood-bondhu"),
     BETTER_AUTH_SECRET: z.string().min(32).optional(),
