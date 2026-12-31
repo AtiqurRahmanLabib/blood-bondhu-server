@@ -24,6 +24,7 @@ const envSchema = z
     MONGODB_DB_NAME: z.string().min(1).default("blood-bondhu"),
     BETTER_AUTH_SECRET: z.string().min(32).optional(),
     BETTER_AUTH_URL: z.string().url().optional(),
+    IMAGEBB_API_KEY: z.string().min(1).optional(),
   })
   .superRefine((data, ctx) => {
     if (data.NODE_ENV === "production") {
