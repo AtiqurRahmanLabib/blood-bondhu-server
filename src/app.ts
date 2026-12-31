@@ -14,10 +14,12 @@ import {
 import { requestIdMiddleware } from "./middlewares/requestId.middleware.js";
 import { apiV1Router } from "./shared/routes/index.js";
 
-const helmet =
+type HelmetFactory = () => express.RequestHandler;
+
+const helmet: HelmetFactory =
   typeof helmetModule.default === "function"
-    ? helmetModule.default
-    : (helmetModule as unknown as () => express.RequestHandler);
+    ? (helmetModule.default as unknown as HelmetFactory)
+    : (helmetModule as unknown as HelmetFactory);
 
 export function createApp() {
   const app = express();
