@@ -9,7 +9,9 @@
     "start": "node dist/server.js",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
-    "bootstrap:admin": "node dist/scripts/bootstrap-admin.js"
+    "bootstrap:admin": "node dist/scripts/bootstrap-admin.js",
+    "seed:dev": "node dist/scripts/seed-dev.js",
+    "unseed:dev": "node dist/scripts/unseed-dev.js"
   },
   "dependencies": {
     "better-auth": "^1.7.32",
