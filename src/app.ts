@@ -1,7 +1,7 @@
 import { toNodeHandler } from "better-auth/node";
 import cors from "cors";
 import express from "express";
-import * as helmetModule from "helmet";
+import helmet from "helmet";
 import { pinoHttp } from "pino-http";
 import { getAuth, isAuthInitialized } from "./config/auth.js";
 import { corsOptions } from "./config/cors.js";
@@ -12,11 +12,6 @@ import {
 } from "./middlewares/error.middleware.js";
 import { requestIdMiddleware } from "./middlewares/requestId.middleware.js";
 import { apiV1Router } from "./shared/routes/index.js";
-
-const helmet =
-  typeof helmetModule.default === "function"
-    ? helmetModule.default
-    : (helmetModule as unknown as () => express.RequestHandler);
 
 export function createApp() {
   const app = express();
