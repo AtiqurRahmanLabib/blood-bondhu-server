@@ -2,6 +2,9 @@
 
 Express.js 5 + TypeScript modular backend API for the Blood-Bondhu blood donation platform.
 
+## Live Frontend URL
+https://blood-bondhu-client.vercel.app
+
 ## Stack
 - Node.js LTS
 - Express 5 (ESM)
@@ -19,8 +22,8 @@ Copy `.env.example` to `.env` and fill in:
 - `MONGODB_DB_NAME` — Database name (default: `blood-bondhu`)
 - `BETTER_AUTH_SECRET` — Secret string (`>= 32` chars; required in production)
 - `BETTER_AUTH_URL` — Backend auth base URL (e.g. `http://localhost:5000`)
-- `FRONTEND_URL` — Frontend origin allowed in CORS & Better Auth `trustedOrigins` (e.g. `http://localhost:3000`)
-- `CORS_ORIGINS` — Optional comma-separated additional allowed origins
+- `FRONTEND_URL` — Frontend origin allowed in CORS & Better Auth `trustedOrigins` (production: `https://blood-bondhu-client.vercel.app`)
+- `CORS_ORIGINS` — Optional comma-separated additional allowed origins (e.g. `https://blood-bondhu-client.vercel.app`)
 - `IMAGEBB_API_KEY` — ImageBB API key for server-proxied avatar uploads (`POST /api/v1/uploads/avatar`)
 - `SSLCOMMERZ_STORE_ID` — SSLCommerz store ID (sandbox or live)
 - `SSLCOMMERZ_STORE_PASS` — SSLCommerz store password
