@@ -1,20 +1,15 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
-  "buildCommand": "npm install --include=dev && npm run build",
-  "builds": [
+  "rewrites": [
     {
-      "src": "api/index.ts",
-      "use": "@vercel/node"
+      "source": "/(.*)",
+      "destination": "/api/index"
     }
   ],
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "/api/index.ts"
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "src/shared/data/**"
     }
-  ],
-  "env": {
-    "NODE_ENV": "production",
-    "LOG_LEVEL": "info"
   }
 }

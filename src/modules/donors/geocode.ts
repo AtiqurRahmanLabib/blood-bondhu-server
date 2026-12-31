@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -16,8 +16,29 @@ export interface UpazilaItem {
   bn_name: string;
 }
 
-const currentDir = dirname(fileURLToPath(import.meta.url));
-const dataDir = join(currentDir, "../../shared/data");
+function resolveDataDir(): string {
+  const currentDir = dirname(fileURLToPath(import.meta.url));
+  const candidates = [
+    join(currentDir, "../../shared/data"),
+    join(process.cwd(), "src/shared/data"),
+    join(process.cwd(), "dist/shared/data"),
+  ];
+
+  for (const dir of candidates) {
+    if (
+      existsSync(join(dir, "districts.json")) &&
+      existsSync(join(dir, "upazilas.json"))
+    ) {
+      return dir;
+    }
+  }
+
+  throw new Error(
+    `Bangladesh geocode data directory not found. Checked: ${candidates.join(", ")}`
+  );
+}
+
+const dataDir = resolveDataDir();
 
 const districtsData = JSON.parse(
   readFileSync(join(dataDir, "districts.json"), "utf8")
