@@ -31,6 +31,8 @@ const envSchema = z
       .enum(["true", "false"])
       .default("false")
       .transform((value) => value === "true"),
+    AI_API_KEY: z.string().min(1).optional(),
+    AI_MODEL: z.string().min(1).default("gemini-3.5-flash-lite"),
   })
   .superRefine((data, ctx) => {
     if (data.NODE_ENV === "production") {

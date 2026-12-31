@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { chatbotRouter } from "../../modules/chatbot/chatbot.route.js";
 import { donationRequestsRouter } from "../../modules/donation-requests/donationRequests.route.js";
 import { donorsRouter } from "../../modules/donors/donors.route.js";
 import { fundingsRouter } from "../../modules/fundings/fundings.route.js";
@@ -19,3 +20,4 @@ apiV1Router.use("/donors", donorsRouter);
 apiV1Router.use("/stats", statsRouter);
 apiV1Router.use("/fundings", fundingsRouter);
 apiV1Router.use("/uploads", uploadsRouter);
+apiV1Router.use("/chatbot", chatbotRouter);
