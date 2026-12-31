@@ -1,7 +1,7 @@
-import { createApp } from "../src/app.js";
-import { initAuth } from "../src/config/auth.js";
-import { connectDatabase, getMongoClient } from "../src/config/db.js";
-import { logger } from "../src/config/logger.js";
+import { createApp } from "../dist/app.js";
+import { initAuth } from "../dist/config/auth.js";
+import { connectDatabase, getMongoClient } from "../dist/config/db.js";
+import { logger } from "../dist/config/logger.js";
 
 let app: ReturnType<typeof createApp> | null = null;
 let initPromise: Promise<void> | null = null;
