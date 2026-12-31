@@ -27,7 +27,11 @@ const envSchema = z
     MONGODB_URI: z.string().min(1).optional(),
     MONGODB_DB_NAME: z.string().min(1).default("blood-bondhu"),
     BETTER_AUTH_SECRET: z.string().min(32).optional(),
-    BETTER_AUTH_URL: z.string().url().optional(),
+    BETTER_AUTH_URL: z
+      .string()
+      .url()
+      .optional()
+      .transform((value) => (value ? value.replace(/\/+$/, "") : value)),
     IMAGEBB_API_KEY: z.string().min(1).optional(),
     SSLCOMMERZ_STORE_ID: z.string().min(1).optional(),
     SSLCOMMERZ_STORE_PASS: z.string().min(1).optional(),

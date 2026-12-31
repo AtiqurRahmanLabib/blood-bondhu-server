@@ -5,6 +5,7 @@ import * as helmetModule from "helmet";
 import { pinoHttp } from "pino-http";
 import { getAuth, isAuthInitialized } from "./config/auth.js";
 import { corsOptions } from "./config/cors.js";
+import { env } from "./config/env.js";
 import { logger } from "./config/logger.js";
 import {
   errorHandler,
@@ -21,8 +22,8 @@ const helmet =
 export function createApp() {
   const app = express();
 
-  // Trust reverse proxy headers (Render/Railway) so HTTPS Secure cookies work in production.
-  if (process.env.NODE_ENV === "production") {
+  // Trust reverse proxy headers (Vercel/Render/Railway) so HTTPS Secure cookies work in production.
+  if (env.NODE_ENV === "production") {
     app.set("trust proxy", 1);
   }
 
